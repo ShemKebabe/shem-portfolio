@@ -42,7 +42,7 @@ const projects = [
   {
     title: "Silveroak Educational Complex : A School Website",
     description: "[A school website for a kindergarten, primary and junior secondary school, with an admissions announcement banner, pages for Admissions, Academics and Contact, a campus call-to-action and social media links. Hand-coded in HTML and CSS and made mobile-friendly for parents browsing on their phones.]",
-    image: "assets/Silveroakeducomplex.png",
+    image: "assets/new-silveroak.png",
     tech: ["HTML", "CSS","Javascript"],
     category: "academic",
     demo: "https://silveroakeducationalcomplex.sc.ke/",
