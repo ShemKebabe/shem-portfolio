@@ -1,13 +1,34 @@
+/* =========================================================
+   SCRIPT.JS — Shem Ogendi Kebabe Portfolio
+   ========================================================= */
 
+/* ---------------------------------------------------------
+   1. PROJECTS DATA
+   To add a project: copy one { ... } object, paste it at the
+   end of the array, and change the values.
+   category must be: "web", "data" or "academic"
+   Optional fields: video (demo recording), demo (live site), status
+   --------------------------------------------------------- */
 const projects = [
   {
-    title: "Digital Occurrence Book :In Progress",
-    description: "A secure police occurrence book login system for recording, searching and managing incident reports digitally instead of on paper.",
+    title: "Digital Police Occurrence Book System",
+    description: "A secure digital occurrence book that replaces paper records at a police station. Officers sign in, log incidents with auto-numbered OB entries, and search and manage reports from a dashboard. Built with OWASP Top 10 security measures.",
     image: "assets/POLICEOB.png",
-    tech: ["PHP", "JavaScript", "HTML", "MySQL"],
+    tech: ["PHP", "JavaScript", "HTML", "CSS", "MySQL"],
     category: "web",
-    demo: "#",
-   
+    video: "assets/demos/police-ob-walkthrough.mp4",
+    status: "Completed",
+    statusType: "done",
+  },
+  {
+    title: "Smart CBC: School Management System",
+    description: "A CBC academic, attendance and parent communication platform for Silver Oak Educational Complex, PP1 to Grade 6. Separate Administrator, Teacher, Parent and Student portals with role-based access, KICD-aligned assessments, daily attendance alerts and verifiable digital report cards, designed around the Data Protection Act 2019.",
+    image: "assets/SMARTCBC.png",
+    tech: ["HTML", "CSS", "JavaScript", "PHP"],
+    category: "web",
+    video: "assets/demos/smart-cbc-walkthrough.mp4",
+    status: "In Progress",
+    statusType: "wip",
   },
   {
     title: "Mediator Chandah: Mediation Services Website",
@@ -70,16 +91,44 @@ projects.forEach((p) => {
   card.innerHTML = `
     <img src="${p.image}" alt="Screenshot of ${p.title}" loading="lazy" onerror="this.src='${PLACEHOLDER}'">
     <div class="card-body">
-      <h3>${p.title}</h3>
+      <h3>${p.title}${p.status ? ` <span class="status status-${p.statusType || "wip"}">${p.status}</span>` : ""}</h3>
       <p>${p.description}</p>
       <div class="tags">${p.tech.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
       <div class="card-links">
-        <a href="${p.demo}" class="btn btn-accent small" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Live Demo</a>
+        ${p.video ? `<button type="button" class="btn btn-accent small demo-btn"><i class="fa-solid fa-circle-play"></i> Watch Demo</button>` : ""}
+        ${p.demo ? `<a href="${p.demo}" class="btn ${p.video ? "btn-outline" : "btn-accent"} small" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Live Demo</a>` : ""}
       
       </div>
     </div>`;
+  const demoBtn = card.querySelector(".demo-btn");
+  if (demoBtn) demoBtn.addEventListener("click", () => openDemo(p));
   projectGrid.appendChild(card);
 });
+
+/* Demo video modal: plays p.video; shows a message if the file is missing */
+const demoModal = document.getElementById("demo-modal");
+const demoVideo = document.getElementById("demo-video");
+const demoFallback = document.getElementById("demo-fallback");
+function openDemo(p) {
+  document.getElementById("demo-title").textContent = p.title;
+  demoFallback.hidden = true;
+  demoVideo.hidden = false;
+  demoVideo.poster = p.image;
+  demoVideo.onerror = () => { demoVideo.hidden = true; demoFallback.hidden = false; };
+  demoVideo.src = p.video;
+  demoModal.hidden = false;
+  document.getElementById("demo-close").focus();
+}
+function closeDemo() {
+  demoVideo.onerror = null;
+  demoVideo.pause();
+  demoVideo.removeAttribute("src");
+  demoVideo.load();
+  demoModal.hidden = true;
+}
+document.getElementById("demo-close").addEventListener("click", closeDemo);
+demoModal.addEventListener("click", (e) => { if (e.target === demoModal) closeDemo(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !demoModal.hidden) closeDemo(); });
 
 /* Category filter buttons */
 document.querySelectorAll(".filter-btn").forEach((btn) => {

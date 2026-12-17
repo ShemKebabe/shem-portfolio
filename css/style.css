@@ -135,6 +135,11 @@ img { max-width: 100%; display: block; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-size: .75rem; padding: 3px 10px; border-radius: 999px; background: rgba(20, 184, 166, .15); color: var(--teal-dark); font-weight: 600; }
 [data-theme="dark"] .tag { color: var(--teal); }
+.status { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 9px; border-radius: 6px; font-family: "Inter", sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .02em; }
+.status-wip { background: rgba(239, 183, 77, .25); color: #8a5a00; }
+.status-done { background: rgba(31, 122, 77, .14); color: #1f7a4d; }
+[data-theme="dark"] .status-wip { color: #efb74d; }
+[data-theme="dark"] .status-done { color: #5fd49a; }
 .card-links { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
 .cert-card { cursor: pointer; }
 .mini-card { background: var(--card); padding: 22px; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; }
@@ -149,6 +154,12 @@ img { max-width: 100%; display: block; }
 .modal-box img { margin: 0 auto 16px; border-radius: 8px; }
 .modal-box p { color: var(--muted); margin: 6px 0 16px; }
 .modal-close { position: absolute; top: 8px; right: 8px; }
+/* Demo video modal */
+.demo-box { max-width: 960px; text-align: left; }
+.demo-box h3 { margin: 0 40px 12px 0; font-size: 1.1rem; }
+.demo-box video { width: 100%; max-height: 70vh; border-radius: 10px; background: #000; }
+.demo-box video[hidden] { display: none; }
+.demo-fallback { margin: 12px 0 0 !important; }
 
 /* ----- 11. CONTACT ----- */
 .contact-grid { display: grid; gap: 40px; }
